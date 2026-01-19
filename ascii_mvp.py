@@ -95,6 +95,7 @@ class Screen:
 
         self.back_action_allowed = True
         self.participate_in_history = True
+        self.auto_back_enabled = False
 
     @staticmethod
     def clear_screen():
@@ -126,6 +127,10 @@ class Screen:
 
     def do_not_participate_in_history(self):
         self.participate_in_history = False
+    
+    def auto_back(self):
+        self.auto_back_enabled = True
+        self.back_action_allowed = False
 
     def new_column(self, column_name: str = '') -> 'Screen':
         self.columns_printer.shift_to_next_column()
@@ -141,6 +146,9 @@ class Screen:
         self.screen_transitions = []
 
     def update(self):
+        pass
+    
+    def post_update(self):
         pass
     
     def display(self, stream = sys.stdout):
@@ -205,6 +213,14 @@ class ScreensStateMachine:
         while self.current_screen: # loop until exit
             self.current_screen.update()
             self.current_screen.display()
+            self.current_screen.post_update()
+
+            if self.current_screen.auto_back_enabled:
+                if not self.history: # back with no history is exit
+                    self.current_screen = None
+                    return
+                self.current_screen = self.history.pop()
+                continue
 
             back_signal = False
 
