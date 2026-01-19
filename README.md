@@ -66,7 +66,7 @@ The state machine starts from the startup screen and, on each iteration of the m
 
 Reads user input and executes the selected screen action.
 
-### Example project
+## Example project
 
 For a complete, self-contained example, see the `example_project/` directory, which implements a simple TODO list application.
 
