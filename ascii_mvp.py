@@ -1,3 +1,4 @@
+import os
 import sys
 from typing import Callable
 from typing import Type, TypeVar
@@ -99,8 +100,8 @@ class Screen:
 
     @staticmethod
     def clear_screen():
-        sys.stdout.write('\033[2J\033[H')
-        #pass
+        os.system('cls')
+        os.system('clear')
     
     def set_title(self, title: str) -> 'Screen':
         self.title = title
